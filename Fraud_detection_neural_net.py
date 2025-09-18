@@ -53,7 +53,6 @@ weight_legit = (1/legit) * total / 2
 class_weight = {0: weight_legit, 1: weight_fraud}
 print("Class weights:", class_weight)
 
-# FIX 1: Corrected bias initialization
 initial_bias = np.log(fraud / legit) 
 
 # model architecture
@@ -217,5 +216,6 @@ print(f"Precision: {val_precision:.3f} ({val_tp}/{val_tp + val_fp})")
 print(f"Recall:    {val_recall:.3f} ({val_tp}/{val_tp + val_fn})")
 print(f"F1-Score:  {val_f1:.3f}")
 print(f"Accuracy:  {val_accuracy:.4f}")
+
 
 #at threshold 0.75:reduced by 64%. From 168 to 61 legitimate transactions flagged per 45k. Still catching 55/64 fraud cases (85.9%)
